@@ -25,12 +25,15 @@ spring:
       hibernate:
         format_sql: true
 
-# Configuración de Together AI con Flux
-together:
+# Configuración de Google Gemini (generación de imágenes)
+gemini:
   api:
-    key: TU_TOGETHER_API_KEY_AQUI
-    base-url: https://api.together.xyz
-    model: black-forest-labs/FLUX.1-schnell-Free
+    key: ${GEMINI_API_KEY:AIzaSyAF0-NbGHSOiTzk0hIfCUNgfaANHecgXqA}
+    base-url: https://generativelanguage.googleapis.com
+    # Modelos disponibles para generación de imágenes:
+    # - gemini-2.0-flash-exp (gratuito, experimental)
+    # - imagen-3.0-generate-002 (requiere plan de pago)
+    model: gemini-2.0-flash-exp
     timeout: 60000
 
 # Configuración de almacenamiento de imágenes
