@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: expo-brands-api
+
+  # Base de datos - H2 para desarrollo
+  datasource:
+    url: jdbc:h2:mem:expodb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Configuración de Together AI con Flux
+together:
+  api:
+    key: TU_TOGETHER_API_KEY_AQUI
+    base-url: https://api.together.xyz
+    model: black-forest-labs/FLUX.1-schnell-Free
+    timeout: 60000
+
+# Configuración de almacenamiento de imágenes
+storage:
+  type: local
+  local:
+    path: ./uploads/images
+  max-size-mb: 10
+
+# Logging
+logging:
+  level:
+    com.expobrands: DEBUG
+    org.springframework.web: INFO
+
+# OpenAPI/Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
